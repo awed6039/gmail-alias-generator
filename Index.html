@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Alias Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .header h1 {
+        color: #333;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .header p {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    .input-section {
+        margin-bottom: 30px;
+    }
+
+    .input-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    input[type="email"], input[type="number"] {
+        flex: 1;
+        padding: 15px;
+        border: 2px solid #e1e5e9;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    input[type="email"]:focus, input[type="number"]:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .generate-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .generate-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .aliases-container {
+        display: grid;
+        gap: 15px;
+    }
+
+    .alias-item {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+
+    .alias-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .alias-item.used {
+        border-left-color: #10b981;
+        background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+    }
+
+    .checkbox-wrapper {
+        margin-right: 15px;
+    }
+
+    .custom-checkbox {
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        border: 2px solid #d1d5db;
+        border-radius: 6px;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .custom-checkbox:checked {
+        background: #10b981;
+        border-color: #10b981;
+    }
+
+    .custom-checkbox:checked::after {
+        content: '✓';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .email-text {
+        flex: 1;
+        font-family: 'Courier New', monospace;
+        font-size: 1rem;
+        color: #374151;
+        word-break: break-all;
+    }
+
+    .copy-btn {
+        background: linear-gradient(135deg, #06b6d4, #0891b2);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        margin-left: 15px;
+    }
+
+    .copy-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(6, 182, 212, 0.3);
+    }
+
+    .copy-btn.copied {
+        background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        padding: 20px;
+        background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        border-radius: 12px;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #667eea;
+    }
+
+    .stat-label {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-top: 5px;
+    }
+
+    @media (max-width: 768px) {
+        .input-group {
+            flex-direction: column;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+        }
+        
+        .alias-item {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+        
+        .stats {
+            flex-direction: column;
+            gap: 20px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Gmail Alias Generator</h1>
+            <p>Generate and track email aliases for better organization</p>
+        </div>
+
+```
+    <div class="input-section">
+        <div class="input-group">
+            <input type="email" id="baseEmail" placeholder="Enter your email (e.g., mitulpatelmacc512@gmail.com)" value="mitulpatelmacc512@gmail.com">
+            <input type="number" id="aliasCount" placeholder="Count" value="20" min="1" max="100">
+        </div>
+        <button class="generate-btn" onclick="generateAliases()">Generate Aliases</button>
+    </div>
+
+    <div id="aliasesContainer" class="aliases-container">
+        <!-- Aliases will be generated here -->
+    </div>
+
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-label">Total Aliases</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="usedCount">0</div>
+            <div class="stat-label">Used</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="availableCount">0</div>
+            <div class="stat-label">Available</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let aliases = [];
+    let usedAliases = new Set();
+
+    // Load saved data from localStorage
+    function loadSavedData() {
+        const saved = localStorage.getItem('usedAliases');
+        if (saved) {
+            usedAliases = new Set(JSON.parse(saved));
+        }
+    }
+
+    // Save data to localStorage
+    function saveData() {
+        localStorage.setItem('usedAliases', JSON.stringify([...usedAliases]));
+    }
+
+    function generateAliases() {
+        const baseEmail = document.getElementById('baseEmail').value;
+        const count = parseInt(document.getElementById('aliasCount').value) || 20;
+        
+        if (!baseEmail || !baseEmail.includes('@gmail.com')) {
+            alert('Please enter a valid Gmail address');
+            return;
+        }
+
+        aliases = [];
+        const [username, domain] = baseEmail.split('@');
+        
+        for (let i = 1; i <= count; i++) {
+            const paddedNumber = i.toString().padStart(2, '0');
+            const aliasEmail = `${username}+${paddedNumber}@${domain}`;
+            aliases.push(aliasEmail);
+        }
+
+        renderAliases();
+        updateStats();
+    }
+
+    function renderAliases() {
+        const container = document.getElementById('aliasesContainer');
+        container.innerHTML = '';
+
+        aliases.forEach((email, index) => {
+            const aliasItem = document.createElement('div');
+            aliasItem.className = `alias-item ${usedAliases.has(email) ? 'used' : ''}`;
+            
+            aliasItem.innerHTML = `
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" class="custom-checkbox" 
+                           ${usedAliases.has(email) ? 'checked' : ''} 
+                           onchange="toggleUsed('${email}')">
+                </div>
+                <div class="email-text">${email}</div>
+                <button class="copy-btn" onclick="copyEmail('${email}', this)">Copy</button>
+            `;
+            
+            container.appendChild(aliasItem);
+        });
+    }
+
+    function toggleUsed(email) {
+        if (usedAliases.has(email)) {
+            usedAliases.delete(email);
+        } else {
+            usedAliases.add(email);
+        }
+        saveData(); // Save to localStorage
+        renderAliases();
+        updateStats();
+    }
+
+    async function copyEmail(email, button) {
+        try {
+            await navigator.clipboard.writeText(email);
+            const originalText = button.textContent;
+            button.textContent = 'Copied!';
+            button.classList.add('copied');
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('copied');
+            }, 2000);
+        } catch (err) {
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = email;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            button.textContent = 'Copied!';
+            setTimeout(() => {
+                button.textContent = 'Copy';
+            }, 2000);
+        }
+    }
+
+    function updateStats() {
+        document.getElementById('totalCount').textContent = aliases.length;
+        document.getElementById('usedCount').textContent = usedAliases.size;
+        document.getElementById('availableCount').textContent = aliases.length - usedAliases.size;
+    }
+
+    // Initialize with default values
+    window.onload = function() {
+        loadSavedData(); // Load saved tick marks
+        generateAliases();
+    };
+</script>
+```
+
+</body>
+</html>
